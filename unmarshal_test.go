@@ -174,6 +174,9 @@ const (
 	MediaTCPTLSMRCPv2 = TimingSDP +
 		"m=application 1544 TCP/TLS/MRCPv2 1\r\n"
 
+	MediaQUICRTPAVPF = TimingSDP +
+		"m=video 9 QUIC/RTP/AVPF 96\r\n"
+
 	MediaFECSDP = TimingSDP +
 		"m=application 50178 UDP/FEC *\r\n" +
 		"a=fec-repair-flow:encoding-id=8; fssi=E:1234,S:0,m:7\r\n" +
@@ -337,6 +340,10 @@ func TestRoundTrip(t *testing.T) {
 		{
 			Name: "MediaTCPTLSMRCPv2",
 			SDP:  MediaTCPTLSMRCPv2,
+		},
+		{
+			Name: "MediaQUICRTPAVPF",
+			SDP:  MediaQUICRTPAVPF,
 		},
 		{
 			Name: "MediaFEC",
